@@ -7,13 +7,15 @@
 
 Hosted, remote-only **Model Context Protocol (MCP)** server for **[middle.network](https://middle.network/)** - giving AI agents and coding assistants **46 passive, read-only DNS, email authentication, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, SSL/TLS, and network decoder tools** over Streamable HTTP.
 
-- **Remote MCP Endpoint:** `https://mcp.middle.network/` (Streamable HTTP, MCP `2025-03-26` and `2024-11-05`)
+- **Remote MCP Endpoint (API Key + Open Discovery):** `https://mcp.middle.network/` (Streamable HTTP, MCP `2025-06-18`, `2025-03-26`, and `2024-11-05`)
+- **Remote MCP Endpoint (OAuth 2.1 + PKCE):** `https://mcp.middle.network/oauth/mcp` (one-click browser sign-in for Claude.ai Connectors, ChatGPT Apps/Connectors, and OAuth-enabled MCP clients)
+- **OAuth Discovery:** `https://mcp.middle.network/.well-known/oauth-authorization-server` and `/.well-known/oauth-protected-resource/oauth/mcp`
 - **Documentation:** [middle.network/developers/mcp/](https://middle.network/developers/mcp/)
 - **Free API Key:** [middle.network/account/api-keys/](https://middle.network/account/api-keys/) (`mn_live_...`)
 - **Agent Skills & Multi-Platform Plugin:** [middle-dot-network/agent-plugin](https://github.com/middle-dot-network/agent-plugin)
 - **n8n Community Node:** [`n8n-nodes-middle-network`](https://www.npmjs.com/package/n8n-nodes-middle-network)
 
-No local Node.js, Python, or Docker runtime is required. Discovery methods (`initialize`, `tools/list`, `prompts/list`, `resources/list`) work without authentication; `tools/call` uses your `Authorization: Bearer mn_live_...` API key.
+No local Node.js, Python, or Docker runtime is required. Authenticate either with **OAuth 2.1 + PKCE** (`https://mcp.middle.network/oauth/mcp`, with RFC 9728 / RFC 8414 discovery, Dynamic Client Registration, and Client ID Metadata Documents) or with a Bearer API key (`Authorization: Bearer mn_live_...` on `https://mcp.middle.network/`, where discovery methods work unauthenticated).
 
 ## Safety & Design
 
@@ -22,6 +24,15 @@ No local Node.js, Python, or Docker runtime is required. Discovery methods (`ini
 - **Global DNS probes:** Multi-region DNS tools (`dns_propagation`, `dns_auth_vs_cache`, `dns_speed`) run across worldwide probes; call `list_probes` (0 units) to discover probe IDs.
 
 ## Quick Setup
+
+### Option A: One-Click OAuth 2.1 Sign-In (Claude.ai Connectors, ChatGPT Apps/Connectors, OAuth Clients)
+
+Use the strict OAuth endpoint **`https://mcp.middle.network/oauth/mcp`**:
+
+- **Claude.ai (Web / Desktop / Mobile):** Settings > Connectors > Add custom connector -> URL `https://mcp.middle.network/oauth/mcp`, Authentication **Sign in now**, OAuth client **Use Claude's published identity (CIMD)** or **Register automatically (DCR)**, Transport **Streamable HTTP**.
+- **ChatGPT Apps / Connectors:** Add connector URL `https://mcp.middle.network/oauth/mcp` -> ChatGPT auto-discovers OAuth 2.1 metadata, registers dynamically via `/oauth/register`, and opens your middle.network sign-in consent screen.
+
+### Option B: Bearer API Key (Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Antigravity)
 
 1. Create a free API key at [middle.network/account/api-keys/](https://middle.network/account/api-keys/) (starts with `mn_live_`).
 2. Add `https://mcp.middle.network/` to your MCP client using one of the configs below.
