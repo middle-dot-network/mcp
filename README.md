@@ -1,5 +1,10 @@
 # middle.network MCP Server
 
+[![middle.network MCP connector - tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/network.middle.mcp/middlenetwork/badges/score.svg)](https://glama.ai/mcp/connectors/network.middle.mcp/middlenetwork)
+[![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.middle--dot--network%2Fmcp-222934)](https://registry.modelcontextprotocol.io/v0.1/servers?search=middle-dot-network)
+[![Validate](https://github.com/middle-dot-network/mcp/actions/workflows/validate.yml/badge.svg)](https://github.com/middle-dot-network/mcp/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE.md)
+
 Hosted, remote-only **Model Context Protocol (MCP)** server for **[middle.network](https://middle.network/)** - giving AI agents and coding assistants **46 passive, read-only DNS, email authentication, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, SSL/TLS, and network decoder tools** over Streamable HTTP.
 
 - **Remote MCP Endpoint:** `https://mcp.middle.network/` (Streamable HTTP, MCP `2025-03-26` and `2024-11-05`)
@@ -177,7 +182,7 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 | `email_headers` | Parse raw email headers (`Received` hops, `Authentication-Results`, SPF, DKIM, DMARC, ARC) | 2 units |
 | `bulk_sender` | Audit compliance with Gmail, Yahoo, and Microsoft Outlook bulk sender rules | 2 units |
 | `email_score` | Overall 0 to 100 email authentication and deliverability score across SPF, DKIM, DMARC, MX, BIMI, MTA-STS, TLS-RPT, and blacklists | 2 units |
-| `email_generators` | Generate copy-paste SPF, DMARC, DKIM, BIMI, MTA-STS, and TLS-RPT DNS records | 1 unit |
+| `email_generators` | Generate copy-paste SPF, DMARC, DKIM, BIMI, and MTA-STS DNS records | 1 unit |
 | `dmarc_reports` | Analyse DMARC aggregate (`RUA`) reports from pasted XML or base64 `.xml`, `.gz`, or `.zip` files | 2 units |
 
 ### SSL/TLS Certificates, Fingerprints & Crawlers
@@ -212,7 +217,7 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 | `punycode` | Convert internationalised domain names (`IDN` / Unicode to `xn--` Punycode) and detect homograph look-alikes | 1 unit |
 | `mac_vendor` | Look up MAC address hardware manufacturer (`IEEE OUI` / `MA-L` / `MA-M` / `MA-S`) and unicast/LAA flags | 1 unit |
 | `mac_ipv6` | Convert a MAC address to its IPv6 `EUI-64` link-local (`fe80::`) address and back | 1 unit |
-| `encoders` | Decode and inspect Base64, Base64URL, URL percent-encoding, hex, and JWT headers/claims | 1 unit |
+| `encoders` | Encode and decode Base64, Base64URL, URL percent-encoding, and hex, or decode JWT headers/claims | 1 unit |
 | `time_convert` | Convert Unix epoch timestamps (seconds/ms), ISO-8601/RFC 2822 dates, and DNS TTL durations | 1 unit |
 
 ### Meta & Discovery Tools
@@ -241,8 +246,8 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 
 This repository hosts the canonical registry manifests for `https://mcp.middle.network/`:
 
-- [`server.json`](./server.json) - [Official MCP Registry](https://registry.modelcontextprotocol.io/) manifest (`io.github.middle-dot-network/mcp`)
-- [`glama.json`](./glama.json) - [Glama MCP Directory](https://glama.ai/mcp) maintainer verification
+- [`server.json`](./server.json) - [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=middle-dot-network) manifest (`io.github.middle-dot-network/mcp`)
+- [`glama.json`](./glama.json) - [Glama MCP Connector](https://glama.ai/mcp/connectors/network.middle.mcp/middlenetwork) maintainer verification and live TDQS tracking
 
 ### Publishing to the Official MCP Registry
 
