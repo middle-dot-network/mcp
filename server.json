@@ -1,0 +1,48 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.middle-dot-network/mcp",
+  "title": "middle.network: DNS, Email Auth (SPF/DKIM/DMARC/MTA-STS), WHOIS/RDAP, ASN & Network Tools",
+  "description": "46 read-only DNS, SPF/DKIM/DMARC/DNSBL, WHOIS/RDAP, ASN/BGP, GeoIP, CT logs, SSL & decoder tools.",
+  "version": "1.0.0",
+  "websiteUrl": "https://middle.network/developers/mcp/",
+  "repository": {
+    "url": "https://github.com/middle-dot-network/mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://middle.network/assets/img/logo-512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://middle.network/assets/img/logo.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.middle.network/",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer API key from https://middle.network/account/api-keys/ (prefix mn_live_)",
+          "value": "Bearer {api_key}",
+          "isRequired": true,
+          "isSecret": true,
+          "variables": {
+            "api_key": {
+              "description": "Your middle.network API key (create a free key at https://middle.network/account/api-keys/)",
+              "format": "string",
+              "isRequired": true,
+              "isSecret": true,
+              "placeholder": "mn_live_..."
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

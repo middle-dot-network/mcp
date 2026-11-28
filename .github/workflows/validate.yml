@@ -1,0 +1,37 @@
+name: Validate Registry Metadata
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate server.json, glama.json, and copy rules
+        run: |
+          node --input-type=module <<'EOF'
+          import { readFileSync } from 'node:fs';
+          import assert from 'node:assert/strict';
+
+          const server = JSON.parse(readFileSync('server.json', 'utf8'));
+          assert.equal(server.name, 'io.github.middle-dot-network/mcp');
+          assert.ok(server.title.length >= 1 && server.title.length <= 100, `title length ${server.title.length} must be <= 100`);
+          assert.ok(server.description.length >= 1 && server.description.length <= 100, `description length ${server.description.length} must be <= 100`);
+          assert.equal(server.remotes?.[0]?.type, 'streamable-http');
+          assert.equal(server.remotes?.[0]?.url, 'https://mcp.middle.network/');
+
+          const glama = JSON.parse(readFileSync('glama.json', 'utf8'));
+          assert.ok(Array.isArray(glama.maintainers) && glama.maintainers.length > 0);
+
+          for (const file of ['server.json', 'glama.json', 'README.md']) {
+            const text = readFileSync(file, 'utf8');
+            assert.ok(!text.includes('\u2014'), `${file} must not contain em-dashes`);
+          }
+          console.log('All registry metadata checks passed.');
+          EOF
