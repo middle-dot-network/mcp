@@ -5,7 +5,7 @@
 [![Validate](https://github.com/middle-dot-network/mcp/actions/workflows/validate.yml/badge.svg)](https://github.com/middle-dot-network/mcp/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE.md)
 
-Hosted, remote-only **Model Context Protocol (MCP)** server for **[middle.network](https://middle.network/)** - giving AI agents and coding assistants **46 passive, read-only DNS, email authentication, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, SSL/TLS, and network decoder tools** over Streamable HTTP.
+Hosted, remote-only **Model Context Protocol (MCP)** server for **[middle.network](https://middle.network/)** - giving AI agents and coding assistants **48 passive, read-only DNS, email authentication, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, SSL/TLS, robots.txt, and network decoder tools** over Streamable HTTP.
 
 - **Remote MCP Endpoint (API Key + Open Discovery):** `https://mcp.middle.network/` (Streamable HTTP, MCP `2025-06-18`, `2025-03-26`, and `2024-11-05`)
 - **Remote MCP Endpoint (OAuth 2.1 + PKCE):** `https://mcp.middle.network/oauth/mcp` (one-click browser sign-in for Claude.ai Connectors, ChatGPT Apps/Connectors, and OAuth-enabled MCP clients)
@@ -122,7 +122,7 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
 
 ### Gemini CLI
 
-Install the full [middle-dot-network/agent-plugin](https://github.com/middle-dot-network/agent-plugin) extension (includes this MCP server + 4 network/email runbook skills):
+Install the full [middle-dot-network/agent-plugin](https://github.com/middle-dot-network/agent-plugin) extension (includes this MCP server + 7 network/email runbook skills):
 
 ```bash
 gemini extensions install https://github.com/middle-dot-network/agent-plugin
@@ -160,23 +160,23 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 }
 ```
 
-## Available Tools (46)
+## Available Tools (48)
 
 ### DNS Records, Health & Global Propagation
 
 | Tool | Description & Protocols | Cost |
 | :--- | :--- | :--- |
-| `dns_lookup` | Look up all common DNS records (`A`, `AAAA`, `CNAME`, `MX`, `NS`, `TXT`, `SOA`, `CAA`) with plain-English explanations | 2 units |
-| `dns_record` | Query a single DNS record type (`A`, `AAAA`, `CNAME`, `MX`, `NS`, `TXT`, `SOA`, `CAA`, `PTR`, `SRV`, `DS`, `DNSKEY`, `TLSA`, `HTTPS`, `SVCB`) with RCODE and timing | 2 units |
-| `dns_propagation` | Check global DNS propagation across worldwide resolvers and regional probes | 3 units |
+| `dns_lookup` | Look up all common DNS records (`A`, `AAAA`, `CNAME`, `MX`, `NS`, `TXT`, `SOA`, `CAA`) with RFC 8914 Extended DNS Errors and plain-English explanations | 2 units |
+| `dns_record` | Query a single DNS record type (`A`, `AAAA`, `CNAME`, `MX`, `NS`, `TXT`, `SOA`, `CAA`, `PTR`, `SRV`, `DS`, `DNSKEY`, `TLSA`, `HTTPS`, `SVCB`) with RCODE, EDE, and timing | 2 units |
+| `dns_propagation` | Check global DNS propagation across worldwide multi-cloud probes and public resolvers | 3 units |
 | `reverse_dns` | Reverse DNS (`rDNS` / `PTR`) hostname lookup for an IPv4 or IPv6 address | 2 units |
 | `dnssec` | Validate the DNSSEC chain of trust (`DS`, `DNSKEY`, `RRSIG`, `NSEC`/`NSEC3`) | 2 units |
-| `dns_health` | Audit every authoritative nameserver: glue records, SOA serial sync, delegation consistency, and timing | 2 units |
+| `dns_health` | Audit every authoritative nameserver: glue records, SOA serial sync, delegation consistency, RFC 8914 EDE, and timing | 2 units |
 | `dns_auth_vs_cache` | Compare authoritative nameserver answers against cached resolvers (Google, Cloudflare, Quad9) to spot stale TTLs | 3 units |
 | `dns_speed` | Benchmark public DNS resolver latency (cached and uncached) across global probes | 3 units |
 | `subdomains` | Discover live subdomains from Certificate Transparency logs and common prefixes | 2 units |
 | `zone_precheck` | Compare live DNS records against proposed new nameservers before migrating DNS providers | 2 units |
-| `zone_format` | Lint, validate, and format a BIND DNS zone file | 1 unit |
+| `zone_format` | Lint, validate, and format a BIND or Azure DNS zone file (raw text or base64 `.zone`/`.txt`/`.db`/`.gz`/`.zip`) | 1 unit |
 
 ### Email Authentication, Deliverability & Reputation
 
@@ -195,6 +195,7 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 | `email_score` | Overall 0 to 100 email authentication and deliverability score across SPF, DKIM, DMARC, MX, BIMI, MTA-STS, TLS-RPT, and blacklists | 2 units |
 | `email_generators` | Generate copy-paste SPF, DMARC, DKIM, BIMI, and MTA-STS DNS records | 1 unit |
 | `dmarc_reports` | Analyse DMARC aggregate (`RUA`) reports from pasted XML or base64 `.xml`, `.gz`, or `.zip` files | 2 units |
+| `tls_rpt_reports` | Analyse SMTP TLS-RPT (`RFC 8460`) aggregate reports from pasted JSON or base64 `.json`, `.json.gz`, `.gz`, or `.zip` files | 1 unit |
 
 ### SSL/TLS Certificates, Fingerprints & Crawlers
 
@@ -204,6 +205,7 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 | `cert_decoder` | Decode a PEM X.509 SSL/TLS certificate, chain, or CSR (SANs, issuer, expiry, key size) | 1 unit |
 | `ja4` | Decode `JA4` and `JA4+` fingerprints (`JA4` TLS, `JA4S`, `JA4H` HTTP, `JA4L`, `JA4X` X.509, `JA4T` TCP, `JA4SSH`) | 1 unit |
 | `user_agent` | Parse a User-Agent string or look up a known bot / AI crawler operator by name | 2 units |
+| `robots_builder` | Validate, audit, and test `robots.txt` policies offline with RFC 9309 longest-match rules against search and AI crawlers | 1 unit |
 
 ### BGP/ASN Routing, WHOIS/RDAP, GeoIP & Ownership
 
@@ -235,7 +237,7 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 
 | Tool | Description | Cost |
 | :--- | :--- | :--- |
-| `list_probes` | Return available global probe locations (`id`, `city`, `country`, `continent`) for the `regions` parameter | 0 units |
+| `list_probes` | Return available multi-cloud global probe locations (`id`, `city`, `country`, `continent`, `providers`, `features`) for the `regions` parameter | 0 units |
 | `verify_api_key` | Verify your Bearer API key and inspect daily/per-minute quota limits without spending units | 0 units |
 
 ## Built-In MCP Prompts (4)
