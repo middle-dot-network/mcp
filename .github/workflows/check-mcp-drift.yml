@@ -1,0 +1,50 @@
+name: Check Live MCP Drift
+
+on:
+  schedule:
+    - cron: '0 2 * * 1' # Weekly Monday 02:00 UTC
+  workflow_dispatch:
+
+jobs:
+  check-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Compare live mcp.middle.network tools/list against README.md and server.json
+        run: |
+          node --input-type=module <<'EOF'
+          import { readFileSync } from 'node:fs';
+          import assert from 'node:assert/strict';
+
+          const res = await fetch('https://mcp.middle.network/', {
+            method: 'POST',
+            headers: {
+              'content-type': 'application/json',
+              accept: 'application/json, text/event-stream',
+            },
+            body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list', params: {} }),
+          });
+          assert.equal(res.status, 200, `Expected HTTP 200 from mcp.middle.network, got ${res.status}`);
+          const payload = await res.json();
+          const liveTools = (payload.result?.tools ?? []).map((t) => t.name).sort();
+          assert.ok(liveTools.length > 0, 'Live tools/list returned 0 tools');
+
+          const readme = readFileSync('README.md', 'utf8');
+          const missingInReadme = liveTools.filter((name) => !readme.includes(`\`${name}\``));
+          assert.deepEqual(
+            missingInReadme,
+            [],
+            `Live MCP tools missing from README.md: ${missingInReadme.join(', ')}`,
+          );
+
+          const server = JSON.parse(readFileSync('server.json', 'utf8'));
+          assert.ok(
+            server.description.includes(String(liveTools.length)),
+            `server.json description does not match live tool count (${liveTools.length}): ${server.description}`,
+          );
+
+          console.log(`Live MCP drift check passed: ${liveTools.length} tools in sync with README.md and server.json.`);
+          EOF
