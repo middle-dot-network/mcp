@@ -3,7 +3,7 @@
   "name": "io.github.middle-dot-network/mcp",
   "title": "middle.network: DNS, Email Auth (SPF/DKIM/DMARC/MTA-STS), Web/TLS, WHOIS/RDAP, ASN & Network Tools",
   "description": "80 read-only DNS, email auth, HTTP/TLS, ping/trace, WHOIS/RDAP, ASN/BGP, GeoIP & decoder tools.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "websiteUrl": "https://middle.network/developers/mcp/",
   "repository": {
     "url": "https://github.com/middle-dot-network/mcp",
@@ -22,6 +22,10 @@
     }
   ],
   "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.middle.network/oauth/mcp"
+    },
     {
       "type": "streamable-http",
       "url": "https://mcp.middle.network/",
