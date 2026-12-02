@@ -24,7 +24,9 @@ jobs:
           assert.ok(server.title.length >= 1 && server.title.length <= 100, `title length ${server.title.length} must be <= 100`);
           assert.ok(server.description.length >= 1 && server.description.length <= 100, `description length ${server.description.length} must be <= 100`);
           assert.equal(server.remotes?.[0]?.type, 'streamable-http');
-          assert.equal(server.remotes?.[0]?.url, 'https://mcp.middle.network/');
+          assert.equal(server.remotes?.[0]?.url, 'https://mcp.middle.network/oauth/mcp');
+          assert.equal(server.remotes?.[1]?.type, 'streamable-http');
+          assert.equal(server.remotes?.[1]?.url, 'https://mcp.middle.network/');
 
           const glama = JSON.parse(readFileSync('glama.json', 'utf8'));
           assert.ok(Array.isArray(glama.maintainers) && glama.maintainers.length > 0);

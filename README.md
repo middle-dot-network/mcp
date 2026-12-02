@@ -1,6 +1,6 @@
 # middle.network MCP Server
 
-[![middle.network MCP connector - tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/network.middle.mcp/middlenetwork/badges/score.svg)](https://glama.ai/mcp/connectors/network.middle.mcp/middlenetwork)
+[![middle.network MCP connector - tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.github.middle-dot-network/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.middle-dot-network/mcp)
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.middle--dot--network%2Fmcp-222934)](https://registry.modelcontextprotocol.io/v0.1/servers?search=middle-dot-network)
 [![Validate](https://github.com/middle-dot-network/mcp/actions/workflows/validate.yml/badge.svg)](https://github.com/middle-dot-network/mcp/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE.md)
@@ -309,7 +309,7 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 This repository hosts the canonical registry manifests for `https://mcp.middle.network/`:
 
 - [`server.json`](./server.json) - [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=middle-dot-network) manifest (`io.github.middle-dot-network/mcp`)
-- [`glama.json`](./glama.json) - [Glama MCP Connector](https://glama.ai/mcp/connectors/network.middle.mcp/middlenetwork) maintainer verification and live TDQS tracking
+- [`glama.json`](./glama.json) - [Glama MCP Connector](https://glama.ai/mcp/connectors/io.github.middle-dot-network/mcp) maintainer verification and live TDQS tracking
 
 ### Publishing to the Official MCP Registry
 
