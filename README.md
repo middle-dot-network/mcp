@@ -5,7 +5,7 @@
 [![Validate](https://github.com/middle-dot-network/mcp/actions/workflows/validate.yml/badge.svg)](https://github.com/middle-dot-network/mcp/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE.md)
 
-Hosted, remote-only **Model Context Protocol (MCP)** server for **[middle.network](https://middle.network/)** - giving AI agents and coding assistants **48 passive, read-only DNS, email authentication, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, SSL/TLS, robots.txt, and network decoder tools** over Streamable HTTP.
+Hosted, remote-only **Model Context Protocol (MCP)** server for **[middle.network](https://middle.network/)** - giving AI agents and coding assistants **80 read-only DNS, email authentication, HTTP/TLS, website, bot verification, ping/traceroute/MTR, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, and network decoder tools** over Streamable HTTP.
 
 - **Remote MCP Endpoint (API Key + Open Discovery):** `https://mcp.middle.network/` (Streamable HTTP, MCP `2025-06-18`, `2025-03-26`, and `2024-11-05`)
 - **Remote MCP Endpoint (OAuth 2.1 + PKCE):** `https://mcp.middle.network/oauth/mcp` (one-click browser sign-in for Claude.ai Connectors, ChatGPT Apps/Connectors, and OAuth-enabled MCP clients)
@@ -19,9 +19,9 @@ No local Node.js, Python, or Docker runtime is required. Authenticate either wit
 
 ## Safety & Design
 
-- **100% passive and read-only:** Every exposed MCP tool carries `readOnlyHint: true`, `destructiveHint: false`, and `idempotentHint: true`. Active traffic tools (port scanners, HTTP probes, ICMP ping) are excluded from MCP by default.
+- **100% read-only diagnostics:** Every exposed MCP tool carries `readOnlyHint: true`, `destructiveHint: false`, and `idempotentHint: true`. Tools never modify DNS zones, send emails, or mutate remote state.
 - **Plain-English + structured output:** Every tool returns both a concise plain-English summary and structured technical findings with copy-paste remediation steps.
-- **Global DNS probes:** Multi-region DNS tools (`dns_propagation`, `dns_auth_vs_cache`, `dns_speed`) run across worldwide probes; call `list_probes` (0 units) to discover probe IDs.
+- **Global probes:** Multi-region tools (`dns_propagation`, `dns_auth_vs_cache`, `dns_speed`, `http`, `is_it_down`, `geoblock`, `ping`, `tcp_ping`, `traceroute`, `tcp_traceroute`, `mtr`, `port_check`, `mtu`) run across worldwide probes selected by canonical `<iso2>-<city>` IDs (for example `au-sydney`, `gb-london`, `de-frankfurt`, `us-virginia`), country codes (`AU`, `GB`, `US`), continents (`@EU`, `@NA`, `@OC`, `@AS`, `@APAC`), or `all`. Call `list_probes` (0 units) to discover active locations.
 
 ## Quick Setup
 
@@ -160,7 +160,14 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 }
 ```
 
-## Available Tools (48)
+## Available Tools (80)
+
+### All-In-One Domain Audits
+
+| Tool | Description & Protocols | Cost |
+| :--- | :--- | :--- |
+| `health_check` | All-in-one Domain Health Check across DNS, email auth, website HTTP/security headers, TLS, routing, and WHOIS with 0 to 100 score and shareable report | 15 units |
+| `domain_report` | Consolidated snapshot combining DNS, email authentication, HTTP/TLS, WHOIS/RDAP, and ASN ownership | 4 units |
 
 ### DNS Records, Health & Global Propagation
 
@@ -168,17 +175,17 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 | :--- | :--- | :--- |
 | `dns_lookup` | Look up all common DNS records (`A`, `AAAA`, `CNAME`, `MX`, `NS`, `TXT`, `SOA`, `CAA`) with RFC 8914 Extended DNS Errors and plain-English explanations | 2 units |
 | `dns_record` | Query a single DNS record type (`A`, `AAAA`, `CNAME`, `MX`, `NS`, `TXT`, `SOA`, `CAA`, `PTR`, `SRV`, `DS`, `DNSKEY`, `TLSA`, `HTTPS`, `SVCB`) with RCODE, EDE, and timing | 2 units |
-| `dns_propagation` | Check global DNS propagation across worldwide multi-cloud probes and public resolvers | 3 units |
+| `dns_propagation` | Check global DNS propagation across worldwide probes and public resolvers | 3 units |
 | `reverse_dns` | Reverse DNS (`rDNS` / `PTR`) hostname lookup for an IPv4 or IPv6 address | 2 units |
 | `dnssec` | Validate the DNSSEC chain of trust (`DS`, `DNSKEY`, `RRSIG`, `NSEC`/`NSEC3`) | 2 units |
 | `dns_health` | Audit every authoritative nameserver: glue records, SOA serial sync, delegation consistency, RFC 8914 EDE, and timing | 2 units |
 | `dns_auth_vs_cache` | Compare authoritative nameserver answers against cached resolvers (Google, Cloudflare, Quad9) to spot stale TTLs | 3 units |
 | `dns_speed` | Benchmark public DNS resolver latency (cached and uncached) across global probes | 3 units |
-| `subdomains` | Discover live subdomains from Certificate Transparency logs and common prefixes | 2 units |
+| `subdomains` | Discover live subdomains from Certificate Transparency logs and common prefixes | 4 units |
 | `zone_precheck` | Compare live DNS records against proposed new nameservers before migrating DNS providers | 2 units |
 | `zone_format` | Lint, validate, and format a BIND or Azure DNS zone file (raw text or base64 `.zone`/`.txt`/`.db`/`.gz`/`.zip`) | 1 unit |
 
-### Email Authentication, Deliverability & Reputation
+### Email Authentication, Deliverability & Mail Servers
 
 | Tool | Description & Protocols | Cost |
 | :--- | :--- | :--- |
@@ -189,29 +196,65 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 | `bimi` | Validate `default._bimi` record, SVG Tiny PS logo URL, and VMC/CMC mark certificate | 2 units |
 | `mta_sts` | Validate MTA-STS (`_mta-sts` TXT record and HTTPS policy file) for enforced SMTP TLS encryption | 2 units |
 | `tls_rpt` | Validate SMTP TLS Reporting (`_smtp._tls` TLS-RPT) record for TLS delivery failure reports | 2 units |
-| `blacklist` | Check an IP or domain against major spam blacklists and blocklists (`DNSBL`, `RBL`, Spamhaus, Barracuda, SURBL) | 2 units |
-| `email_headers` | Parse raw email headers (`Received` hops, `Authentication-Results`, SPF, DKIM, DMARC, ARC) | 2 units |
-| `bulk_sender` | Audit compliance with Gmail, Yahoo, and Microsoft Outlook bulk sender rules | 2 units |
-| `email_score` | Overall 0 to 100 email authentication and deliverability score across SPF, DKIM, DMARC, MX, BIMI, MTA-STS, TLS-RPT, and blacklists | 2 units |
+| `dane` | Validate DANE `TLSA` records and compare against live mail server TLS certificates | 2 units |
+| `smtp` | Connect to a domain's MX servers to test SMTP banner, `EHLO` capabilities, `STARTTLS` negotiation, and TLS certificate | 2 units |
+| `blacklist` | Check an IP or domain against major spam blacklists and blocklists (`DNSBL`, `RBL`, Spamhaus, Barracuda, SURBL) | 4 units |
+| `email_headers` | Parse raw email headers (`Received` hops, `Authentication-Results`, SPF, DKIM, DMARC, ARC) | 1 unit |
+| `bulk_sender` | Audit compliance with Gmail, Yahoo, and Microsoft Outlook bulk sender rules | 4 units |
+| `email_score` | Overall 0 to 100 email authentication and deliverability score across SPF, DKIM, DMARC, MX, BIMI, MTA-STS, TLS-RPT, and blacklists | 4 units |
 | `email_generators` | Generate copy-paste SPF, DMARC, DKIM, BIMI, and MTA-STS DNS records | 1 unit |
-| `dmarc_reports` | Analyse DMARC aggregate (`RUA`) reports from pasted XML or base64 `.xml`, `.gz`, or `.zip` files | 2 units |
+| `dmarc_reports` | Analyse DMARC aggregate (`RUA`) reports from pasted XML or base64 `.xml`, `.gz`, or `.zip` files | 1 unit |
 | `tls_rpt_reports` | Analyse SMTP TLS-RPT (`RFC 8460`) aggregate reports from pasted JSON or base64 `.json`, `.json.gz`, `.gz`, or `.zip` files | 1 unit |
 
-### SSL/TLS Certificates, Fingerprints & Crawlers
+### Website, HTTP, Security Headers & Bot Verification
 
 | Tool | Description & Protocols | Cost |
 | :--- | :--- | :--- |
-| `ct_logs` | Search Certificate Transparency (`CT`) logs for every SSL/TLS certificate issued for a domain | 2 units |
+| `http` | Load a URL across global probes and inspect status codes, headers, TLS handshake, and timing breakdown | 3 units |
+| `redirects` | Trace full HTTP/HTTPS redirect chains, status codes, HSTS upgrades, and redirect loops | 2 units |
+| `bulk_redirects` | Check redirect destinations and status codes for up to 25 URLs in one request | 8 units |
+| `security_headers` | Grade HTTP security headers (`HSTS`, `CSP`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`) | 2 units |
+| `hostile_check` | Scan a URL for suspicious redirects, hidden iframes, injection payloads, or forced downloads | 2 units |
+| `is_it_down` | Check whether a website is reachable or down across global probe locations | 3 units |
+| `geoblock` | Detect regional blocking, WAF geo-rules, or country-specific HTTP responses across worldwide probes | 3 units |
+| `web_speed` | Measure TTFB, compression, protocol version, and heaviest sampled assets for a web page | 2 units |
+| `protocols` | Check HTTP/2, HTTP/3 (`QUIC`), TLS 1.3, and IPv6 support for a domain | 2 units |
+| `tech_detect` | Identify CMS, frameworks, CDN/WAF, analytics, and server stack running on a website | 2 units |
+| `web_bot_auth` | Verify RFC 9421 Web Bot Auth cryptographic signature support and `/.well-known/http-message-signatures-directory` metadata | 2 units |
+| `bot_operator` | Verify a claimed bot or AI crawler operator across vetted verified-bot directories, IP ranges, FCrDNS, and Web Bot Auth | 2 units |
+| `user_agent` | Parse a User-Agent string or look up a known bot / AI crawler operator by name | 1 unit |
+| `crawler_files` | Fetch and audit live `robots.txt`, XML sitemap references, and `llms.txt` on a site | 2 units |
+| `robots_builder` | Validate, audit, and test `robots.txt` policies offline with RFC 9309 longest-match rules against search and AI crawlers | 1 unit |
+| `sitemap` | Fetch and validate XML sitemaps and sitemap indexes, checking status codes and URL hygiene | 4 units |
+| `meta_links` | Inspect HTML meta tags, Open Graph/Twitter cards, canonical tags, and broken links on a page | 2 units |
+
+### SSL/TLS Certificates & Fingerprints
+
+| Tool | Description & Protocols | Cost |
+| :--- | :--- | :--- |
+| `tls` | Inspect live SSL/TLS certificate chain, protocol versions, cipher suites, OCSP/CRL, and expiry | 2 units |
+| `ct_logs` | Search Certificate Transparency (`CT`) logs for every SSL/TLS certificate issued for a domain | 4 units |
 | `cert_decoder` | Decode a PEM X.509 SSL/TLS certificate, chain, or CSR (SANs, issuer, expiry, key size) | 1 unit |
 | `ja4` | Decode `JA4` and `JA4+` fingerprints (`JA4` TLS, `JA4S`, `JA4H` HTTP, `JA4L`, `JA4X` X.509, `JA4T` TCP, `JA4SSH`) | 1 unit |
-| `user_agent` | Parse a User-Agent string or look up a known bot / AI crawler operator by name | 2 units |
-| `robots_builder` | Validate, audit, and test `robots.txt` policies offline with RFC 9309 longest-match rules against search and AI crawlers | 1 unit |
+
+### Global Network Probes, Latency & Connectivity
+
+| Tool | Description & Protocols | Cost |
+| :--- | :--- | :--- |
+| `ping` | Measure ICMP echo latency, jitter, and packet loss from global probes | 6 units |
+| `tcp_ping` | Measure TCP SYN/ACK handshake latency to a host and port across global probes | 3 units |
+| `traceroute` | Trace network routing hops and per-hop latency from global probes | 6 units |
+| `tcp_traceroute` | Trace TCP routing hops to a target port when ICMP is filtered | 6 units |
+| `mtr` | Run combined ping and traceroute (`MTR`) loss and latency diagnostics across hops | 6 units |
+| `port_check` | Test whether a specific TCP port is open, closed, or filtered from global probes | 3 units |
+| `port_scan` | Check common service ports on an authorised host to verify firewall exposure | 10 units |
+| `mtu` | Discover path MTU (`PMTU`) and detect fragmentation or MSS clamping issues | 6 units |
 
 ### BGP/ASN Routing, WHOIS/RDAP, GeoIP & Ownership
 
 | Tool | Description & Protocols | Cost |
 | :--- | :--- | :--- |
-| `asn` | Look up BGP prefixes, RPKI ROA validity, upstreams, peers, and PeeringDB IXPs for an ASN, IP, or domain | 2 units |
+| `asn` | Look up BGP prefixes, RPKI ROA validity, upstreams, peers, and PeeringDB IXPs for an ASN, IP, or domain | 4 units |
 | `whois` | Domain WHOIS and RDAP registration lookup (registrar, creation/expiry dates, EPP status, nameservers) | 2 units |
 | `whois_ip` | IP address WHOIS and RDAP ownership (RIR allocation, CIDR netblock, organisation, abuse contact) | 2 units |
 | `domain_age` | Check domain registration age, creation date, last update, and days until expiry | 2 units |
@@ -219,7 +262,7 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 | `geoip` | IPv4/IPv6 geolocation (country, region, city, coordinates, timezone, ASN/ISP) | 2 units |
 | `reverse_ip` | Find reverse DNS (`PTR`) hostnames published for an IP address | 2 units |
 | `bulk_ip` | Batch enrich up to 50 IPv4/IPv6 addresses at once with ASN, owner, CIDR, GeoIP country, and PTR | 8 units |
-| `my_ip` | Return the caller's public IPv4/IPv6 address, ISP, ASN, and approximate location | 2 units |
+| `my_ip` | Return the caller's public IPv4/IPv6 address, ISP, ASN, and approximate location | 1 unit |
 
 ### Network Calculators & Decoders
 
@@ -233,26 +276,32 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 | `encoders` | Encode and decode Base64, Base64URL, URL percent-encoding, and hex, or decode JWT headers/claims | 1 unit |
 | `time_convert` | Convert Unix epoch timestamps (seconds/ms), ISO-8601/RFC 2822 dates, and DNS TTL durations | 1 unit |
 
-### Meta & Discovery Tools
+### Meta, Reports & Discovery Tools
 
 | Tool | Description | Cost |
 | :--- | :--- | :--- |
-| `list_probes` | Return available multi-cloud global probe locations (`id`, `city`, `country`, `continent`, `providers`, `features`) for the `regions` parameter | 0 units |
+| `list_probes` | Return available global probe locations (`id`, `city`, `country`, `continent`, `features`) using canonical `<iso2>-<city>` IDs for the `regions` parameter | 0 units |
 | `verify_api_key` | Verify your Bearer API key and inspect daily/per-minute quota limits without spending units | 0 units |
+| `get_shared_report` | Fetch a previously saved middle.network share link (`r=...` or full share URL) for replay or follow-up triage | 0 units |
+| `get_domain_drift` | Inspect historical domain health snapshots and configuration drift diffs | 0 units |
+| `get_asn_parts` | Poll cached background RIPEstat enrichment parts (`history`, `visibility`) after an `asn` lookup | 0 units |
+| `get_service_status` | Check live middle.network global probe fleet and upstream dependency health | 0 units |
 
-## Built-In MCP Prompts (4)
+## Built-In MCP Prompts (5)
 
 | Prompt | Arguments | Workflow |
 | :--- | :--- | :--- |
+| `domain_health_check` | `domain`, `sections?` | Runs `health_check` across DNS, email auth, website HTTP/security headers, TLS, routing, and WHOIS with prioritized copy-paste fixes |
 | `diagnose_email_deliverability` | `domain`, `selector?` | Runs `email_score`, `spf`, `dmarc`, `dkim`, `mx`, and `blacklist`, then outputs prioritized copy-paste DNS fixes |
 | `audit_dns_migration` | `domain`, `nameservers?` | Runs `dns_lookup`, `dns_health`, `dnssec`, and `zone_precheck` before a nameserver cutover |
 | `investigate_domain_ownership` | `domain` | Runs `whois`, `domain_age`, `ct_logs`, `subdomains`, `dns_lookup`, and `asn` for vendor due diligence or triage |
 | `inspect_ip_network` | `ip` | Runs `asn`, `whois_ip`, `geoip`, `reverse_dns`, and `blacklist` to profile an IP address |
 
-## Built-In MCP Resources (3)
+## Built-In MCP Resources (4)
 
 - `middle-network://catalog` - Full MCP tool catalog grouped by category with cost units and execution scope
-- `middle-network://probes` - Live global probe locations for the `regions` parameter
+- `middle-network://probes` - Live global probe locations (`<iso2>-<city>` IDs, country/continent selectors, and capabilities) for the `regions` parameter
+- `middle-network://probe-features` - Dynamic probe capability availability matrix by location
 - `middle-network://openapi` - Complete OpenAPI 3.2 specification for the middle.network API
 
 ## Registry Metadata
@@ -264,7 +313,7 @@ This repository hosts the canonical registry manifests for `https://mcp.middle.n
 
 ### Publishing to the Official MCP Registry
 
-Organization owners can publish via the included GitHub Actions OIDC workflow (**Actions > Publish to Official MCP Registry > Run workflow** or by tagging `v1.0.0`), or locally with `mcp-publisher`:
+Organization owners can publish via the included GitHub Actions OIDC workflow (**Actions > Publish to Official MCP Registry > Run workflow** or by tagging `v1.2.0`), or locally with `mcp-publisher`:
 
 ```bash
 mcp-publisher login github
