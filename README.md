@@ -5,9 +5,9 @@
 [![Validate](https://github.com/middle-dot-network/mcp/actions/workflows/validate.yml/badge.svg)](https://github.com/middle-dot-network/mcp/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE.md)
 
-Hosted, remote-only **Model Context Protocol (MCP)** server for **[middle.network](https://middle.network/)** - giving AI agents and coding assistants **80 read-only DNS, email authentication, HTTP/TLS, website, bot verification, ping/traceroute/MTR, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, and network decoder tools** over Streamable HTTP.
+Hosted, remote-only **Model Context Protocol (MCP)** server for **[middle.network](https://middle.network/)** - giving AI agents and coding assistants **83 read-only DNS, email authentication, HTTP/TLS & Post-Quantum Cryptography (PQC) readiness, website, bot verification, ping/traceroute/MTR, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, and network decoder tools** over Streamable HTTP.
 
-- **Remote MCP Endpoint (API Key + Open Discovery):** `https://mcp.middle.network/` (Streamable HTTP, MCP `2025-06-18`, `2025-03-26`, and `2024-11-05`)
+- **Remote MCP Endpoint (API Key + Open Discovery):** `https://mcp.middle.network/` (Streamable HTTP, MCP `2025-11-25`, `2025-06-18`, `2025-03-26`, and `2024-11-05`)
 - **Remote MCP Endpoint (OAuth 2.1 + PKCE):** `https://mcp.middle.network/oauth/mcp` (one-click browser sign-in for Claude.ai Connectors, ChatGPT Apps/Connectors, and OAuth-enabled MCP clients)
 - **OAuth Discovery:** `https://mcp.middle.network/.well-known/oauth-authorization-server` and `/.well-known/oauth-protected-resource/oauth/mcp`
 - **Documentation:** [middle.network/developers/mcp/](https://middle.network/developers/mcp/)
@@ -21,7 +21,7 @@ No local Node.js, Python, or Docker runtime is required. Authenticate either wit
 
 - **100% read-only diagnostics:** Every exposed MCP tool carries `readOnlyHint: true`, `destructiveHint: false`, and `idempotentHint: true`. Tools never modify DNS zones, send emails, or mutate remote state.
 - **Plain-English + structured output:** Every tool returns both a concise plain-English summary and structured technical findings with copy-paste remediation steps.
-- **Global probes:** Multi-region tools (`dns_propagation`, `dns_auth_vs_cache`, `dns_speed`, `http`, `is_it_down`, `geoblock`, `ping`, `tcp_ping`, `traceroute`, `tcp_traceroute`, `mtr`, `port_check`, `mtu`) run across worldwide probes selected by canonical `<iso2>-<city>` IDs (for example `au-sydney`, `gb-london`, `de-frankfurt`, `us-virginia`), country codes (`AU`, `GB`, `US`), continents (`@EU`, `@NA`, `@OC`, `@AS`, `@APAC`), or `all`. Call `list_probes` (0 units) to discover active locations.
+- **Global probes:** Multi-region tools (`dns_propagation`, `dns_auth_vs_cache`, `dns_speed`, `http`, `web_speed`, `is_it_down`, `geoblock`, `pqc_readiness`, `ping`, `tcp_ping`, `traceroute`, `tcp_traceroute`, `mtr`, `port_check`, `mtu`) run across worldwide probes selected by canonical `<iso2>-<city>` IDs (for example `au-sydney`, `gb-london`, `de-frankfurt`, `us-virginia`), country codes (`AU`, `GB`, `US`), continents (`@EU`, `@NA`, `@OC`, `@AS`, `@APAC`), or `all`. Call `list_probes` (0 units) to discover active locations.
 
 ## Quick Setup
 
@@ -122,7 +122,7 @@ Add to `~/.codeium/windsurf/mcp_config.json`:
 
 ### Gemini CLI
 
-Install the full [middle-dot-network/agent-plugin](https://github.com/middle-dot-network/agent-plugin) extension (includes this MCP server + 7 network/email runbook skills):
+Install the full [middle-dot-network/agent-plugin](https://github.com/middle-dot-network/agent-plugin) extension (includes this MCP server + 11 network, email, and DevSecOps runbook skills):
 
 ```bash
 gemini extensions install https://github.com/middle-dot-network/agent-plugin
@@ -160,13 +160,13 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 }
 ```
 
-## Available Tools (80)
+## Available Tools (83)
 
 ### All-In-One Domain Audits
 
 | Tool | Description & Protocols | Cost |
 | :--- | :--- | :--- |
-| `health_check` | All-in-one Domain Health Check across DNS, email auth, website HTTP/security headers, TLS, routing, and WHOIS with 0 to 100 score and shareable report | 15 units |
+| `health_check` | All-in-one Domain Health Check across DNS, email auth, website HTTP/security headers, TLS, PQC posture, routing, and WHOIS with 0 to 100 score and shareable report | 15 units |
 | `domain_report` | Consolidated snapshot combining DNS, email authentication, HTTP/TLS, WHOIS/RDAP, and ASN ownership | 4 units |
 
 ### DNS Records, Health & Global Propagation
@@ -179,9 +179,10 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 | `reverse_dns` | Reverse DNS (`rDNS` / `PTR`) hostname lookup for an IPv4 or IPv6 address | 2 units |
 | `dnssec` | Validate the DNSSEC chain of trust (`DS`, `DNSKEY`, `RRSIG`, `NSEC`/`NSEC3`) | 2 units |
 | `dns_health` | Audit every authoritative nameserver: glue records, SOA serial sync, delegation consistency, RFC 8914 EDE, and timing | 2 units |
+| `dns_blocklists` | Check a domain and its CNAME targets against 100+ daily-refreshed DNS filter and threat blocklists (AdGuard, Pi-hole, HaGeZi, OISD, URLHaus, Phishing Army, Steven Black, EasyPrivacy, CERT Polska) | 2 units |
 | `dns_auth_vs_cache` | Compare authoritative nameserver answers against cached resolvers (Google, Cloudflare, Quad9) to spot stale TTLs | 3 units |
 | `dns_speed` | Benchmark public DNS resolver latency (cached and uncached) across global probes | 3 units |
-| `subdomains` | Discover live subdomains from Certificate Transparency logs and common prefixes | 4 units |
+| `subdomains` | Discover live subdomains from Certificate Transparency logs and an 85-word prefix list, flagging dangling CNAME takeover risks | 4 units |
 | `zone_precheck` | Compare live DNS records against proposed new nameservers before migrating DNS providers | 2 units |
 | `zone_format` | Lint, validate, and format a BIND or Azure DNS zone file (raw text or base64 `.zone`/`.txt`/`.db`/`.gz`/`.zip`) | 1 unit |
 
@@ -216,8 +217,8 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 | `security_headers` | Grade HTTP security headers (`HSTS`, `CSP`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`) | 2 units |
 | `hostile_check` | Scan a URL for suspicious redirects, hidden iframes, injection payloads, or forced downloads | 2 units |
 | `is_it_down` | Check whether a website is reachable or down across global probe locations | 3 units |
-| `geoblock` | Detect regional blocking, WAF geo-rules, or country-specific HTTP responses across worldwide probes | 3 units |
-| `web_speed` | Measure TTFB, compression, protocol version, and heaviest sampled assets for a web page | 2 units |
+| `geoblock` | Detect regional blocking, WAF geo-rules, or country-specific HTTP responses across worldwide probes (with method, redirect, `Accept-Language`, IPv4/IPv6, and 6 User-Agent presets) | 3 units |
+| `web_speed` | Measure global or specific-location HTTP/HTTPS phase timings (DNS, TCP, TLS, TTFB, transfer, redirects, CDN cache headers) plus HTML compression and heaviest sampled assets | 3 units |
 | `protocols` | Check HTTP/2, HTTP/3 (`QUIC`), TLS 1.3, and IPv6 support for a domain | 2 units |
 | `tech_detect` | Identify CMS, frameworks, CDN/WAF, analytics, and server stack running on a website | 2 units |
 | `web_bot_auth` | Verify RFC 9421 Web Bot Auth cryptographic signature support and `/.well-known/http-message-signatures-directory` metadata | 2 units |
@@ -227,12 +228,14 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 | `robots_builder` | Validate, audit, and test `robots.txt` policies offline with RFC 9309 longest-match rules against search and AI crawlers | 1 unit |
 | `sitemap` | Fetch and validate XML sitemaps and sitemap indexes, checking status codes and URL hygiene | 4 units |
 | `meta_links` | Inspect HTML meta tags, Open Graph/Twitter cards, canonical tags, and broken links on a page | 2 units |
+| `favicon` | Inspect website favicons (`<link rel="icon">`, `apple-touch-icon`, Web App Manifest icons, `/favicon.ico`) for Google Search eligibility, `robots.txt` crawlability, and pixel sizes | 2 units |
 
-### SSL/TLS Certificates & Fingerprints
+### SSL/TLS Certificates, Post-Quantum Cryptography & Fingerprints
 
 | Tool | Description & Protocols | Cost |
 | :--- | :--- | :--- |
 | `tls` | Inspect live SSL/TLS certificate chain, protocol versions, cipher suites, OCSP/CRL, and expiry | 2 units |
+| `pqc_readiness` | Audit Post-Quantum Cryptography (PQC) readiness: TLS 1.3 ML-KEM groups (`X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`), ~1.5 KB ClientHello compatibility, IPv6/HTTP3 parity, MX STARTTLS + MTA-STS/DANE, and CycloneDX 1.6 CBOM | 2 units |
 | `ct_logs` | Search Certificate Transparency (`CT`) logs for every SSL/TLS certificate issued for a domain | 4 units |
 | `cert_decoder` | Decode a PEM X.509 SSL/TLS certificate, chain, or CSR (SANs, issuer, expiry, key size) | 1 unit |
 | `ja4` | Decode `JA4` and `JA4+` fingerprints (`JA4` TLS, `JA4S`, `JA4H` HTTP, `JA4L`, `JA4X` X.509, `JA4T` TCP, `JA4SSH`) | 1 unit |
@@ -287,7 +290,7 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 | `get_asn_parts` | Poll cached background RIPEstat enrichment parts (`history`, `visibility`) after an `asn` lookup | 0 units |
 | `get_service_status` | Check live middle.network global probe fleet and upstream dependency health | 0 units |
 
-## Built-In MCP Prompts (5)
+## Built-In MCP Prompts (8)
 
 | Prompt | Arguments | Workflow |
 | :--- | :--- | :--- |
@@ -296,6 +299,9 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 | `audit_dns_migration` | `domain`, `nameservers?` | Runs `dns_lookup`, `dns_health`, `dnssec`, and `zone_precheck` before a nameserver cutover |
 | `investigate_domain_ownership` | `domain` | Runs `whois`, `domain_age`, `ct_logs`, `subdomains`, `dns_lookup`, and `asn` for vendor due diligence or triage |
 | `inspect_ip_network` | `ip` | Runs `asn`, `whois_ip`, `geoip`, `reverse_dns`, and `blacklist` to profile an IP address |
+| `audit_subdomains` | `domain` | Runs `subdomains`, `ct_logs`, `dns_blocklists`, and `dns_lookup` to flag dangling CNAME takeovers and shadow IT |
+| `pqc_launch_readiness` | `domain`, `port?` | Runs `pqc_readiness`, `tls`, `protocols`, and `dnssec` to verify ML-KEM hybrid TLS, ClientHello tolerance, MX STARTTLS, and CycloneDX 1.6 CBOM |
+| `new_domain_launch_check` | `domain` | Runs `health_check`, `pqc_readiness`, `dns_blocklists`, `crawler_files`, `favicon`, and `web_speed` for a Go/No-Go launch audit |
 
 ## Built-In MCP Resources (4)
 
@@ -313,7 +319,7 @@ This repository hosts the canonical registry manifests for `https://mcp.middle.n
 
 ### Publishing to the Official MCP Registry
 
-Organization owners can publish via the included GitHub Actions OIDC workflow (**Actions > Publish to Official MCP Registry > Run workflow** or by tagging `v1.2.0`), or locally with `mcp-publisher`:
+Organization owners can publish via the included GitHub Actions OIDC workflow (**Actions > Publish to Official MCP Registry > Run workflow** or by tagging `v1.3.0`), or locally with `mcp-publisher`:
 
 ```bash
 mcp-publisher login github
