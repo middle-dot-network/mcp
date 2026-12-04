@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.middle-dot-network/mcp",
   "title": "middle.network: DNS, Email Auth (SPF/DKIM/DMARC/MTA-STS), Web/TLS, WHOIS/RDAP, ASN & Network Tools",
-  "description": "80 read-only DNS, email auth, HTTP/TLS, ping/trace, WHOIS/RDAP, ASN/BGP, GeoIP & decoder tools.",
-  "version": "1.2.1",
+  "description": "83 read-only DNS, email auth, HTTP/TLS/PQC, ping/trace, WHOIS/RDAP, ASN/BGP, GeoIP & decoder tools.",
+  "version": "1.3.0",
   "websiteUrl": "https://middle.network/developers/mcp/",
   "repository": {
     "url": "https://github.com/middle-dot-network/mcp",
