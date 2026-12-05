@@ -5,7 +5,7 @@
 [![Validate](https://github.com/middle-dot-network/mcp/actions/workflows/validate.yml/badge.svg)](https://github.com/middle-dot-network/mcp/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE.md)
 
-Hosted, remote-only **Model Context Protocol (MCP)** server for **[middle.network](https://middle.network/)** - giving AI agents and coding assistants **83 read-only DNS, email authentication, HTTP/TLS & Post-Quantum Cryptography (PQC) readiness, website, bot verification, ping/traceroute/MTR, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, and network decoder tools** over Streamable HTTP.
+Hosted, remote-only **Model Context Protocol (MCP)** server for **[middle.network](https://middle.network/)** - giving AI agents and coding assistants **84 read-only DNS, email authentication, HTTP/TLS & Post-Quantum Cryptography (PQC) readiness, website, bot verification, ping/traceroute/MTR, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, and network decoder tools** over Streamable HTTP.
 
 - **Remote MCP Endpoint (API Key + Open Discovery):** `https://mcp.middle.network/` (Streamable HTTP, MCP `2025-11-25`, `2025-06-18`, `2025-03-26`, and `2024-11-05`)
 - **Remote MCP Endpoint (OAuth 2.1 + PKCE):** `https://mcp.middle.network/oauth/mcp` (one-click browser sign-in for Claude.ai Connectors, ChatGPT Apps/Connectors, and OAuth-enabled MCP clients)
@@ -160,7 +160,7 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 }
 ```
 
-## Available Tools (83)
+## Available Tools (84)
 
 ### All-In-One Domain Audits
 
@@ -183,7 +183,7 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 | `dns_auth_vs_cache` | Compare authoritative nameserver answers against cached resolvers (Google, Cloudflare, Quad9) to spot stale TTLs | 3 units |
 | `dns_speed` | Benchmark public DNS resolver latency (cached and uncached) across global probes | 3 units |
 | `subdomains` | Discover live subdomains from Certificate Transparency logs and an 85-word prefix list, flagging dangling CNAME takeover risks | 4 units |
-| `zone_precheck` | Compare live DNS records against proposed new nameservers before migrating DNS providers | 2 units |
+| `zone_precheck` | Pre-check DNS records and DNSSEC `DS`/`DNSKEY` readiness against proposed or current nameservers before cutover, with optional BIND/Azure zone file upload (`expected`, `current`, or `target` state) | 2 units |
 | `zone_format` | Lint, validate, and format a BIND or Azure DNS zone file (raw text or base64 `.zone`/`.txt`/`.db`/`.gz`/`.zip`) | 1 unit |
 
 ### Email Authentication, Deliverability & Mail Servers
@@ -226,6 +226,7 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 | `user_agent` | Parse a User-Agent string or look up a known bot / AI crawler operator by name | 1 unit |
 | `crawler_files` | Fetch and audit live `robots.txt`, XML sitemap references, and `llms.txt` on a site | 2 units |
 | `robots_builder` | Validate, audit, and test `robots.txt` policies offline with RFC 9309 longest-match rules against search and AI crawlers | 1 unit |
+| `security_txt` | Decode, validate, or generate an RFC 9116 `security.txt` file (including OpenPGP cleartext-signed files and IANA CSAF) offline | 1 unit |
 | `sitemap` | Fetch and validate XML sitemaps and sitemap indexes, checking status codes and URL hygiene | 4 units |
 | `meta_links` | Inspect HTML meta tags, Open Graph/Twitter cards, canonical tags, and broken links on a page | 2 units |
 | `favicon` | Inspect website favicons (`<link rel="icon">`, `apple-touch-icon`, Web App Manifest icons, `/favicon.ico`) for Google Search eligibility, `robots.txt` crawlability, and pixel sizes | 2 units |
@@ -319,7 +320,7 @@ This repository hosts the canonical registry manifests for `https://mcp.middle.n
 
 ### Publishing to the Official MCP Registry
 
-Organization owners can publish via the included GitHub Actions OIDC workflow (**Actions > Publish to Official MCP Registry > Run workflow** or by tagging `v1.3.0`), or locally with `mcp-publisher`:
+Organization owners can publish via the included GitHub Actions OIDC workflow (**Actions > Publish to Official MCP Registry > Run workflow** or by tagging `v1.4.0`), or locally with `mcp-publisher`:
 
 ```bash
 mcp-publisher login github
