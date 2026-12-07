@@ -21,7 +21,7 @@ No local Node.js, Python, or Docker runtime is required. Authenticate either wit
 
 - **100% read-only diagnostics:** Every exposed MCP tool carries `readOnlyHint: true`, `destructiveHint: false`, and `idempotentHint: true`. Tools never modify DNS zones, send emails, or mutate remote state.
 - **Plain-English + structured output:** Every tool returns both a concise plain-English summary and structured technical findings with copy-paste remediation steps.
-- **Global probes:** Multi-region tools (`dns_propagation`, `dns_auth_vs_cache`, `dns_speed`, `http`, `web_speed`, `is_it_down`, `geoblock`, `pqc_readiness`, `ping`, `tcp_ping`, `traceroute`, `tcp_traceroute`, `mtr`, `port_check`, `mtu`) run across worldwide probes selected by canonical `<iso2>-<city>` IDs (for example `au-sydney`, `gb-london`, `de-frankfurt`, `us-virginia`), country codes (`AU`, `GB`, `US`), continents (`@EU`, `@NA`, `@OC`, `@AS`, `@APAC`), or `all` (up to 256 selectors). `geoblock`, `http`, `web_speed`, `ping`, `tcp_ping`, and `port_check` also support `ipVersion` (`auto`, `ipv4`, `ipv6`) for IPv4/IPv6-specific testing. Call `list_probes` (0 units) to discover active locations and capabilities.
+- **Global probes:** Multi-region tools (`health_check`, `domain_report`, `dns_propagation`, `dns_auth_vs_cache`, `dns_speed`, `http`, `web_speed`, `is_it_down`, `geoblock`, `pqc_readiness`, `ping`, `tcp_ping`, `traceroute`, `tcp_traceroute`, `mtr`, `port_check`, `mtu`) run across worldwide probes selected by canonical `<iso2>-<city>` IDs (for example `au-sydney`, `gb-london`, `de-frankfurt`, `us-virginia`), country codes (`AU`, `GB`, `US`), continents (`@EU`, `@NA`, `@OC`, `@AS`, `@APAC`), or `all` (up to 256 selectors). `geoblock`, `http`, `web_speed`, `ping`, `tcp_ping`, and `port_check` also support `ipVersion` (`auto`, `ipv4`, `ipv6`) for IPv4/IPv6-specific testing. Call `list_probes` (0 units) to discover active locations and capabilities.
 
 ## Quick Setup
 
@@ -194,7 +194,7 @@ agy mcp add --header "Authorization: Bearer YOUR_MN_LIVE_KEY" middle-network htt
 | Tool | Description & Protocols | Cost |
 | :--- | :--- | :--- |
 | `dns_lookup` | Look up all common DNS records (`A`, `AAAA`, `CNAME`, `MX`, `NS`, `TXT`, `SOA`, `CAA`) with RFC 8914 Extended DNS Errors and plain-English explanations | 2 units |
-| `dns_record` | Query a single DNS record type (`A`, `AAAA`, `CNAME`, `MX`, `NS`, `TXT`, `SOA`, `CAA`, `PTR`, `SRV`, `DS`, `DNSKEY`, `TLSA`, `HTTPS`, `SVCB`) with RCODE, EDE, and timing | 2 units |
+| `dns_record` | Query a single DNS record type (`A`, `AAAA`, `CNAME`, `MX`, `NS`, `TXT`, `SOA`, `CAA`, `PTR`, `SRV`, `DS`, `DNSKEY`, `HTTPS`) with RCODE, EDE, and timing | 2 units |
 | `dns_propagation` | Check global DNS propagation across worldwide probes and public resolvers | 3 units |
 | `reverse_dns` | Reverse DNS (`rDNS` / `PTR`) hostname lookup for an IPv4 or IPv6 address | 2 units |
 | `dnssec` | Validate the DNSSEC chain of trust (`DS`, `DNSKEY`, `RRSIG`, `NSEC`/`NSEC3`) | 2 units |
@@ -259,7 +259,7 @@ agy mcp add --header "Authorization: Bearer YOUR_MN_LIVE_KEY" middle-network htt
 | `pqc_readiness` | Audit Post-Quantum Cryptography (PQC) readiness: TLS 1.3 ML-KEM groups (`X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`), ~1.5 KB ClientHello compatibility, IPv6/HTTP3 parity, MX STARTTLS + MTA-STS/DANE, and CycloneDX 1.6 CBOM | 2 units |
 | `ct_logs` | Search Certificate Transparency (`CT`) logs for SSL/TLS certificates issued for a domain via our continuously updated CT index with automatic public mirror fallback | 2 units |
 | `cert_decoder` | Decode a PEM X.509 SSL/TLS certificate, chain, or CSR (SANs, issuer, expiry, key size) | 1 unit |
-| `ja4` | Decode `JA4` and `JA4+` fingerprints (`JA4` TLS, `JA4S`, `JA4H` HTTP, `JA4L`, `JA4X` X.509, `JA4T` TCP, `JA4SSH`) | 1 unit |
+| `ja4` | Decode `JA4` and `JA4+` fingerprints (`JA4` TLS, `JA4S`, `JA4H` HTTP, `JA4X` X.509, `JA4T` TCP, `JA4SSH`) | 1 unit |
 
 ### Global Network Probes, Latency & Connectivity
 
