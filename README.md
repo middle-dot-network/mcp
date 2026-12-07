@@ -39,6 +39,16 @@ Use the strict OAuth endpoint **`https://mcp.middle.network/oauth/mcp`**:
 
 ### Claude Code
 
+Install the official plugin (includes this MCP server + 11 diagnostic skills) from your terminal (bash, zsh, or PowerShell):
+
+```bash
+claude plugin install middle-network --marketplace middle-dot-network/agent-plugin
+```
+
+(Set your key via `--config api_key=YOUR_MN_LIVE_KEY` or `claude plugin configure middle-network`; inside an interactive Claude Code session you can instead run `/plugin marketplace add middle-dot-network/agent-plugin` then `/plugin install middle-network@middle-network`.)
+
+Or add the Streamable HTTP MCP server directly from your terminal:
+
 ```bash
 claude mcp add --transport http middle-network https://mcp.middle.network/ \
   --header "Authorization: Bearer YOUR_MN_LIVE_KEY"
@@ -145,7 +155,17 @@ Or configure `~/.gemini/settings.json` directly:
 
 ### Google Antigravity
 
-Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/agent-plugin](https://github.com/middle-dot-network/agent-plugin) bundle):
+Install the full [middle-dot-network/agent-plugin](https://github.com/middle-dot-network/agent-plugin) bundle (MCP server + 11 skills) from your terminal, then enable **middle-network** in **Customizations > Installed** (or `/plugin`) to enter your API key:
+
+```bash
+agy plugin install https://github.com/middle-dot-network/agent-plugin
+```
+
+Or add the Streamable HTTP server directly via the CLI (or `~/.gemini/config/mcp_config.json`):
+
+```bash
+agy mcp add --header "Authorization: Bearer YOUR_MN_LIVE_KEY" middle-network https://mcp.middle.network/
+```
 
 ```json
 {
