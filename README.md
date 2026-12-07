@@ -21,7 +21,7 @@ No local Node.js, Python, or Docker runtime is required. Authenticate either wit
 
 - **100% read-only diagnostics:** Every exposed MCP tool carries `readOnlyHint: true`, `destructiveHint: false`, and `idempotentHint: true`. Tools never modify DNS zones, send emails, or mutate remote state.
 - **Plain-English + structured output:** Every tool returns both a concise plain-English summary and structured technical findings with copy-paste remediation steps.
-- **Global probes:** Multi-region tools (`dns_propagation`, `dns_auth_vs_cache`, `dns_speed`, `http`, `web_speed`, `is_it_down`, `geoblock`, `pqc_readiness`, `ping`, `tcp_ping`, `traceroute`, `tcp_traceroute`, `mtr`, `port_check`, `mtu`) run across worldwide probes selected by canonical `<iso2>-<city>` IDs (for example `au-sydney`, `gb-london`, `de-frankfurt`, `us-virginia`), country codes (`AU`, `GB`, `US`), continents (`@EU`, `@NA`, `@OC`, `@AS`, `@APAC`), or `all`. Call `list_probes` (0 units) to discover active locations.
+- **Global probes:** Multi-region tools (`dns_propagation`, `dns_auth_vs_cache`, `dns_speed`, `http`, `web_speed`, `is_it_down`, `geoblock`, `pqc_readiness`, `ping`, `tcp_ping`, `traceroute`, `tcp_traceroute`, `mtr`, `port_check`, `mtu`) run across worldwide probes selected by canonical `<iso2>-<city>` IDs (for example `au-sydney`, `gb-london`, `de-frankfurt`, `us-virginia`), country codes (`AU`, `GB`, `US`), continents (`@EU`, `@NA`, `@OC`, `@AS`, `@APAC`), or `all` (up to 256 selectors). `geoblock`, `http`, `web_speed`, `ping`, `tcp_ping`, and `port_check` also support `ipVersion` (`auto`, `ipv4`, `ipv6`) for IPv4/IPv6-specific testing. Call `list_probes` (0 units) to discover active locations and capabilities.
 
 ## Quick Setup
 
@@ -166,8 +166,8 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 
 | Tool | Description & Protocols | Cost |
 | :--- | :--- | :--- |
-| `health_check` | All-in-one Domain Health Check across DNS, email auth, website HTTP/security headers, TLS, PQC posture, routing, and WHOIS with 0 to 100 score and shareable report | 15 units |
-| `domain_report` | Consolidated snapshot combining DNS, email authentication, HTTP/TLS, WHOIS/RDAP, and ASN ownership | 4 units |
+| `health_check` | All-in-one Domain Health Check across DNS, email auth, website HTTP/security headers, TLS, PQC posture, routing, and WHOIS with versioned v2.0.0 0-to-100 score, nearest-3 default probes, and shareable report | 15 units |
+| `domain_report` | Consolidated snapshot combining DNS, email authentication, HTTP/TLS, WHOIS/RDAP, and ASN ownership | 3 units |
 
 ### DNS Records, Health & Global Propagation
 
@@ -211,18 +211,18 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 
 | Tool | Description & Protocols | Cost |
 | :--- | :--- | :--- |
-| `http` | Load a URL across global probes and inspect status codes, headers, TLS handshake, and timing breakdown | 3 units |
+| `http` | Load a URL across global probes and inspect status codes, headers, TLS handshake, IPv4/IPv6 (`ipVersion`), and timing breakdown | 3 units |
 | `redirects` | Trace full HTTP/HTTPS redirect chains, status codes, HSTS upgrades, and redirect loops | 2 units |
 | `bulk_redirects` | Check redirect destinations and status codes for up to 25 URLs in one request | 8 units |
 | `security_headers` | Grade HTTP security headers (`HSTS`, `CSP`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`) | 2 units |
 | `hostile_check` | Scan a URL for suspicious redirects, hidden iframes, injection payloads, or forced downloads | 2 units |
 | `is_it_down` | Check whether a website is reachable or down across global probe locations | 3 units |
 | `geoblock` | Detect regional blocking, WAF geo-rules, or country-specific HTTP responses across worldwide probes (with method, redirect, `Accept-Language`, IPv4/IPv6, and 6 User-Agent presets) | 3 units |
-| `web_speed` | Measure global or specific-location HTTP/HTTPS phase timings (DNS, TCP, TLS, TTFB, transfer, redirects, CDN cache headers) plus HTML compression and heaviest sampled assets | 3 units |
-| `protocols` | Check HTTP/2, HTTP/3 (`QUIC`), TLS 1.3, and IPv6 support for a domain | 2 units |
+| `web_speed` | Measure global or specific-location HTTP/HTTPS phase timings (DNS, TCP, TLS, TTFB, transfer, redirects, CDN cache headers, `ipVersion` IPv4/IPv6) plus HTML compression and heaviest sampled assets | 3 units |
+| `protocols` | Check HTTP/2, HTTP/3 (`QUIC`) verification, TLS 1.3, and live IPv6 reachability for a domain | 2 units |
 | `tech_detect` | Identify CMS, frameworks, CDN/WAF, analytics, and server stack running on a website | 2 units |
-| `web_bot_auth` | Verify RFC 9421 Web Bot Auth cryptographic signature support and `/.well-known/http-message-signatures-directory` metadata | 2 units |
-| `bot_operator` | Verify a claimed bot or AI crawler operator across vetted verified-bot directories, IP ranges, FCrDNS, and Web Bot Auth | 2 units |
+| `web_bot_auth` | Validate a bot's RFC 9421 Web Bot Auth key directory (`/.well-known/http-message-signatures-directory`), Ed25519 JWKS keys, directory signatures, and cache headers | 2 units |
+| `bot_operator` | Audit a verified bot operator domain against our vetted verified-bot directory and check the health of any RFC 9421 Web Bot Auth key directories its bots publish | 2 units |
 | `user_agent` | Parse a User-Agent string or look up a known bot / AI crawler operator by name | 1 unit |
 | `crawler_files` | Fetch and audit live `robots.txt`, XML sitemap references, and `llms.txt` on a site | 2 units |
 | `robots_builder` | Validate, audit, and test `robots.txt` policies offline with RFC 9309 longest-match rules against search and AI crawlers | 1 unit |
@@ -235,9 +235,9 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 
 | Tool | Description & Protocols | Cost |
 | :--- | :--- | :--- |
-| `tls` | Inspect live SSL/TLS certificate chain, protocol versions, cipher suites, OCSP/CRL, and expiry | 2 units |
+| `tls` | Inspect live SSL/TLS certificate chain, protocol versions, post-quantum ML-KEM key exchange, cipher suites, OCSP/CRL, and expiry (with automatic regional failover) | 2 units |
 | `pqc_readiness` | Audit Post-Quantum Cryptography (PQC) readiness: TLS 1.3 ML-KEM groups (`X25519MLKEM768`, `SecP256r1MLKEM768`, `SecP384r1MLKEM1024`), ~1.5 KB ClientHello compatibility, IPv6/HTTP3 parity, MX STARTTLS + MTA-STS/DANE, and CycloneDX 1.6 CBOM | 2 units |
-| `ct_logs` | Search Certificate Transparency (`CT`) logs for every SSL/TLS certificate issued for a domain | 4 units |
+| `ct_logs` | Search Certificate Transparency (`CT`) logs for SSL/TLS certificates issued for a domain via our continuously updated CT index with automatic public mirror fallback | 2 units |
 | `cert_decoder` | Decode a PEM X.509 SSL/TLS certificate, chain, or CSR (SANs, issuer, expiry, key size) | 1 unit |
 | `ja4` | Decode `JA4` and `JA4+` fingerprints (`JA4` TLS, `JA4S`, `JA4H` HTTP, `JA4L`, `JA4X` X.509, `JA4T` TCP, `JA4SSH`) | 1 unit |
 
@@ -245,12 +245,12 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 
 | Tool | Description & Protocols | Cost |
 | :--- | :--- | :--- |
-| `ping` | Measure ICMP echo latency, jitter, and packet loss from global probes | 6 units |
-| `tcp_ping` | Measure TCP SYN/ACK handshake latency to a host and port across global probes | 3 units |
+| `ping` | Measure ICMP echo latency, jitter, and packet loss from global probes (with IPv4/IPv6 `ipVersion` support) | 6 units |
+| `tcp_ping` | Measure TCP SYN/ACK handshake latency to a host and port across global probes (with IPv4/IPv6 `ipVersion` support) | 3 units |
 | `traceroute` | Trace network routing hops and per-hop latency from global probes | 6 units |
 | `tcp_traceroute` | Trace TCP routing hops to a target port when ICMP is filtered | 6 units |
 | `mtr` | Run combined ping and traceroute (`MTR`) loss and latency diagnostics across hops | 6 units |
-| `port_check` | Test whether a specific TCP port is open, closed, or filtered from global probes | 3 units |
+| `port_check` | Test whether up to 10 TCP ports are open, closed, or filtered from global probes (with IPv4/IPv6 `ipVersion` support) | 3 units |
 | `port_scan` | Check common service ports on an authorised host to verify firewall exposure | 10 units |
 | `mtu` | Discover path MTU (`PMTU`) and detect fragmentation or MSS clamping issues | 6 units |
 
@@ -277,7 +277,7 @@ Add to `~/.gemini/config/mcp_config.json` (or install the [middle-dot-network/ag
 | `punycode` | Convert internationalised domain names (`IDN` / Unicode to `xn--` Punycode) and detect homograph look-alikes | 1 unit |
 | `mac_vendor` | Look up MAC address hardware manufacturer (`IEEE OUI` / `MA-L` / `MA-M` / `MA-S`) and unicast/LAA flags | 1 unit |
 | `mac_ipv6` | Convert a MAC address to its IPv6 `EUI-64` link-local (`fe80::`) address and back | 1 unit |
-| `encoders` | Encode and decode Base64, Base64URL, URL percent-encoding, and hex, or decode JWT headers/claims | 1 unit |
+| `encoders` | Encode and decode Base64, Base64URL (`encode-base64url`), URL percent-encoding, and hex, or decode JWT headers/claims | 1 unit |
 | `time_convert` | Convert Unix epoch timestamps (seconds/ms), ISO-8601/RFC 2822 dates, and DNS TTL durations | 1 unit |
 
 ### Meta, Reports & Discovery Tools
@@ -320,7 +320,7 @@ This repository hosts the canonical registry manifests for `https://mcp.middle.n
 
 ### Publishing to the Official MCP Registry
 
-Organization owners can publish via the included GitHub Actions OIDC workflow (**Actions > Publish to Official MCP Registry > Run workflow** or by tagging `v1.4.0`), or locally with `mcp-publisher`:
+Organization owners can publish via the included GitHub Actions OIDC workflow (**Actions > Publish to Official MCP Registry > Run workflow** or by tagging `v1.4.1`), or locally with `mcp-publisher`:
 
 ```bash
 mcp-publisher login github
