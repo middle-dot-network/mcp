@@ -7,7 +7,7 @@ on:
       - 'v*'
 
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
 jobs:
@@ -29,3 +29,20 @@ jobs:
 
       - name: Publish server.json to Official MCP Registry
         run: ./mcp-publisher publish
+
+      - name: Create or update GitHub Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          DESC=$(jq -r '.description' server.json)
+          TITLE="$TAG - middle.network MCP Server"
+          NOTES="${DESC}
+
+Published to the Official MCP Registry (\`io.github.middle-dot-network/mcp\`)."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "$TITLE" --notes "$NOTES"
+          else
+            gh release create "$TAG" --title "$TITLE" --notes "$NOTES" --generate-notes
+          fi
