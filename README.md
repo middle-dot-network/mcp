@@ -245,7 +245,7 @@ agy mcp add --header "Authorization: Bearer YOUR_MN_LIVE_KEY" middle-network htt
 | `bot_operator` | Audit a verified bot operator domain against our vetted verified-bot directory and check the health of any RFC 9421 Web Bot Auth key directories its bots publish | 2 units |
 | `user_agent` | Parse a User-Agent string or look up a known bot / AI crawler operator by name | 1 unit |
 | `crawler_files` | Fetch and audit live `robots.txt`, XML sitemap references, and `llms.txt` on a site | 2 units |
-| `robots_builder` | Validate, audit, and test `robots.txt` policies offline with RFC 9309 longest-match rules against search and AI crawlers | 1 unit |
+| `robots_tester` | Validate, audit, and test `robots.txt` policies offline with RFC 9309 longest-match rules against search and AI crawlers | 1 unit |
 | `security_txt` | Decode, validate, or generate an RFC 9116 `security.txt` file (including OpenPGP cleartext-signed files and IANA CSAF) offline | 1 unit |
 | `sitemap` | Fetch and validate XML sitemaps and sitemap indexes, checking status codes and URL hygiene | 4 units |
 | `meta_links` | Inspect HTML meta tags, Open Graph/Twitter cards, canonical tags, and broken links on a page | 2 units |
