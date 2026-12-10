@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.middle-dot-network/mcp",
-  "title": "middle.network: DNS, Email Auth (SPF/DKIM/DMARC/MTA-STS), Web/TLS, WHOIS/RDAP, ASN & Network Tools",
-  "description": "85 DNS, email auth, HTTP/TLS/PQC, ping/trace, WHOIS/RDAP, ASN/BGP, GeoIP & decoder tools.",
-  "version": "1.5.0",
+  "title": "middle.network: DNS, Email Auth, SSL/TLS & Post-Quantum (PQC), WHOIS/RDAP, BGP/ASN & Network Tools",
+  "description": "85 DNS/DNSSEC, email auth, SSL/TLS, Post-Quantum PQC/CBOM, ping/MTR, WHOIS/RDAP, BGP/ASN & decoders.",
+  "version": "1.5.1",
   "websiteUrl": "https://middle.network/developers/mcp/",
   "repository": {
     "url": "https://github.com/middle-dot-network/mcp",
@@ -13,12 +13,16 @@
     {
       "src": "https://middle.network/assets/img/logo-512.png",
       "mimeType": "image/png",
-      "sizes": ["512x512"]
+      "sizes": [
+        "512x512"
+      ]
     },
     {
       "src": "https://middle.network/assets/img/logo.svg",
       "mimeType": "image/svg+xml",
-      "sizes": ["any"]
+      "sizes": [
+        "any"
+      ]
     }
   ],
   "remotes": [
