@@ -38,9 +38,7 @@ jobs:
         run: |
           DESC=$(jq -r '.description' server.json)
           TITLE="$TAG - middle.network MCP Server"
-          NOTES="${DESC}
-
-Published to the Official MCP Registry (\`io.github.middle-dot-network/mcp\`)."
+          NOTES=$(printf '%s\n\nPublished to the Official MCP Registry (`io.github.middle-dot-network/mcp`).' "$DESC")
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release edit "$TAG" --title "$TITLE" --notes "$NOTES"
           else
