@@ -5,7 +5,7 @@
 [![Validate](https://github.com/middle-dot-network/mcp/actions/workflows/validate.yml/badge.svg)](https://github.com/middle-dot-network/mcp/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE.md)
 
-Hosted, remote-only **Model Context Protocol (MCP)** server for **[middle.network](https://middle.network/)** - giving AI agents and coding assistants **84 read-only DNS, email authentication, HTTP/TLS & Post-Quantum Cryptography (PQC) readiness, website, bot verification, ping/traceroute/MTR, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, and network decoder tools** over Streamable HTTP.
+Hosted, remote-only **Model Context Protocol (MCP)** server for **[middle.network](https://middle.network/)** - giving AI agents and coding assistants **85 (84 read-only) DNS, email authentication, HTTP/TLS & Post-Quantum Cryptography (PQC) readiness, website, bot verification, ping/traceroute/MTR, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, and network decoder tools** over Streamable HTTP.
 
 - **Remote MCP Endpoint (API Key + Open Discovery):** `https://mcp.middle.network/` (Streamable HTTP, MCP `2025-11-25`, `2025-06-18`, `2025-03-26`, and `2024-11-05`)
 - **Remote MCP Endpoint (OAuth 2.1 + PKCE):** `https://mcp.middle.network/oauth/mcp` (one-click browser sign-in for Claude.ai Connectors, ChatGPT Apps/Connectors, and OAuth-enabled MCP clients)
@@ -19,7 +19,7 @@ No local Node.js, Python, or Docker runtime is required. Authenticate either wit
 
 ## Safety & Design
 
-- **100% read-only diagnostics:** Every exposed MCP tool carries `readOnlyHint: true`, `destructiveHint: false`, and `idempotentHint: true`. Tools never modify DNS zones, send emails, or mutate remote state.
+- **Read-only diagnostics:** All 84 diagnostic and lookup tools carry `readOnlyHint: true`, `destructiveHint: false`, and `idempotentHint: true`. They never modify DNS zones, send emails, or save reports (no share links, drift history, or public feed entries). The only write tool is `create_shared_report` (`readOnlyHint: false`, `destructiveHint: false`), which saves a shareable report link only when the user asks for one.
 - **Plain-English + structured output:** Every tool returns both a concise plain-English summary and structured technical findings with copy-paste remediation steps.
 - **Global probes:** Multi-region tools (`health_check`, `domain_report`, `dns_propagation`, `dns_auth_vs_cache`, `dns_speed`, `http`, `web_speed`, `is_it_down`, `geoblock`, `pqc_readiness`, `ping`, `tcp_ping`, `traceroute`, `tcp_traceroute`, `mtr`, `port_check`, `mtu`) run across worldwide probes selected by canonical `<iso2>-<city>` IDs (for example `au-sydney`, `gb-london`, `de-frankfurt`, `us-virginia`), country codes (`AU`, `GB`, `US`), continents (`@EU`, `@NA`, `@OC`, `@AS`, `@APAC`), or `all` (up to 256 selectors). `geoblock`, `http`, `web_speed`, `ping`, `tcp_ping`, and `port_check` also support `ipVersion` (`auto`, `ipv4`, `ipv6`) for IPv4/IPv6-specific testing. Call `list_probes` (0 units) to discover active locations and capabilities.
 
@@ -180,13 +180,13 @@ agy mcp add --header "Authorization: Bearer YOUR_MN_LIVE_KEY" middle-network htt
 }
 ```
 
-## Available Tools (84)
+## Available Tools (85)
 
 ### All-In-One Domain Audits
 
 | Tool | Description & Protocols | Cost |
 | :--- | :--- | :--- |
-| `health_check` | All-in-one Domain Health Check across DNS, email auth, website HTTP/security headers, TLS, PQC posture, routing, and WHOIS with versioned v2.0.0 0-to-100 score, nearest-3 default probes, and shareable report | 15 units |
+| `health_check` | All-in-one Domain Health Check across DNS, email auth, website HTTP/security headers, TLS, PQC posture, routing, and WHOIS with versioned v2.0.0 0-to-100 score, nearest-3 default probes (save a shareable report on request with `create_shared_report`) | 15 units |
 | `domain_report` | Consolidated snapshot combining DNS, email authentication, HTTP/TLS, WHOIS/RDAP, and ASN ownership | 3 units |
 
 ### DNS Records, Health & Global Propagation
@@ -307,6 +307,7 @@ agy mcp add --header "Authorization: Bearer YOUR_MN_LIVE_KEY" middle-network htt
 | `list_probes` | Return available global probe locations (`id`, `city`, `country`, `continent`, `features`) using canonical `<iso2>-<city>` IDs for the `regions` parameter | 0 units |
 | `verify_api_key` | Verify your Bearer API key and inspect daily/per-minute quota limits without spending units | 0 units |
 | `get_shared_report` | Fetch a previously saved middle.network share link (`r=...` or full share URL) for replay or follow-up triage | 0 units |
+| `create_shared_report` | Save a diagnostic as a shareable report link (`share.middle.network/<id>`) plus drift history, only when the user asks. Takes `tool` (for example `health_check`) and that tool's `input`. The only tool with `readOnlyHint: false` | Same as the underlying tool |
 | `get_domain_drift` | Inspect historical domain health snapshots and configuration drift diffs | 0 units |
 | `get_asn_parts` | Poll cached background RIPEstat enrichment parts (`history`, `visibility`) after an `asn` lookup | 0 units |
 | `get_service_status` | Check live middle.network global probe fleet and upstream dependency health | 0 units |
