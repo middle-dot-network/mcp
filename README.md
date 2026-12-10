@@ -5,7 +5,7 @@
 [![Validate](https://github.com/middle-dot-network/mcp/actions/workflows/validate.yml/badge.svg)](https://github.com/middle-dot-network/mcp/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE.md)
 
-Hosted, remote-only **Model Context Protocol (MCP)** server for **[middle.network](https://middle.network/)** - giving AI agents and coding assistants **85 (84 read-only) DNS, email authentication, HTTP/TLS & Post-Quantum Cryptography (PQC) readiness, website, bot verification, ping/traceroute/MTR, WHOIS/RDAP, BGP/ASN, GeoIP, Certificate Transparency, and network decoder tools** over Streamable HTTP.
+Hosted, remote-only **Model Context Protocol (MCP)** server for **[middle.network](https://middle.network/)** - giving AI agents and coding assistants **85 tools (84 read-only diagnostics plus on-request `create_shared_report`) for Domain Name System (DNS/DNSSEC), email deliverability (SPF/DKIM/DMARC/BIMI/MTA-STS/TLS-RPT/DANE/SMTP/DNSBL blacklists), SSL/TLS & Post-Quantum Cryptography (PQC / quantum-safe ML-KEM / CycloneDX 1.6 CBOM), website uptime, geo-blocking, TTFB speed, security headers (HSTS/CSP), bot verification, ping/traceroute/MTR/Path MTU, WHOIS/RDAP, BGP/ASN/RPKI, GeoIP, Certificate Transparency, and CIDR/Punycode/JWT network decoders** over Streamable HTTP.
 
 - **Remote MCP Endpoint (API Key + Open Discovery):** `https://mcp.middle.network/` (Streamable HTTP, MCP `2025-11-25`, `2025-06-18`, `2025-03-26`, and `2024-11-05`)
 - **Remote MCP Endpoint (OAuth 2.1 + PKCE):** `https://mcp.middle.network/oauth/mcp` (one-click browser sign-in for Claude.ai Connectors, ChatGPT Apps/Connectors, and OAuth-enabled MCP clients)
