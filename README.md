@@ -5,7 +5,7 @@
 [![Validate](https://github.com/middle-dot-network/mcp/actions/workflows/validate.yml/badge.svg)](https://github.com/middle-dot-network/mcp/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE.md)
 
-Hosted, remote-only **Model Context Protocol (MCP)** server for **[middle.network](https://middle.network/)** - giving AI agents and coding assistants **85 tools (84 read-only diagnostics plus on-request `create_shared_report`) for Domain Name System (DNS/DNSSEC), email deliverability (SPF/DKIM/DMARC/BIMI/MTA-STS/TLS-RPT/DANE/SMTP/DNSBL blacklists), SSL/TLS & Post-Quantum Cryptography (PQC / quantum-safe ML-KEM / CycloneDX 1.6 CBOM), website uptime, geo-blocking, TTFB speed, security headers (HSTS/CSP), bot verification, ping/traceroute/MTR/Path MTU, WHOIS/RDAP, BGP/ASN/RPKI, GeoIP, Certificate Transparency, and CIDR/Punycode/JWT network decoders** over Streamable HTTP.
+Hosted, remote-only **Model Context Protocol (MCP)** server for **[middle.network](https://middle.network/)** - giving AI agents and coding assistants **86 tools (85 read-only diagnostics plus on-request `create_shared_report`) for Domain Name System (DNS/DNSSEC), email deliverability (SPF/DKIM/DMARC/BIMI/MTA-STS/TLS-RPT/DANE/SMTP/DNSBL blacklists/disposable burner detection), SSL/TLS & Post-Quantum Cryptography (PQC / quantum-safe ML-KEM / CycloneDX 1.6 CBOM), website uptime, geo-blocking, TTFB speed, security headers (HSTS/CSP), bot verification, ping/traceroute/MTR/Path MTU, WHOIS/RDAP, BGP/ASN/RPKI, GeoIP, Certificate Transparency, and CIDR/Punycode/JWT network decoders** over Streamable HTTP.
 
 - **Remote MCP Endpoint (API Key + Open Discovery):** `https://mcp.middle.network/` (Streamable HTTP, MCP `2025-11-25`, `2025-06-18`, `2025-03-26`, and `2024-11-05`)
 - **Remote MCP Endpoint (OAuth 2.1 + PKCE):** `https://mcp.middle.network/oauth/mcp` (one-click browser sign-in for Claude.ai Connectors, ChatGPT Apps/Connectors, and OAuth-enabled MCP clients)
@@ -19,7 +19,7 @@ No local Node.js, Python, or Docker runtime is required. Authenticate either wit
 
 ## Safety & Design
 
-- **Read-only diagnostics:** All 84 diagnostic and lookup tools carry `readOnlyHint: true`, `destructiveHint: false`, and `idempotentHint: true`. They never modify DNS zones, send emails, or save reports (no share links, drift history, or public feed entries). The only write tool is `create_shared_report` (`readOnlyHint: false`, `destructiveHint: false`), which saves a shareable report link only when the user asks for one.
+- **Read-only diagnostics:** All 85 diagnostic and lookup tools carry `readOnlyHint: true`, `destructiveHint: false`, and `idempotentHint: true`. They never modify DNS zones, send emails, or save reports (no share links, drift history, or public feed entries). The only write tool is `create_shared_report` (`readOnlyHint: false`, `destructiveHint: false`), which saves a shareable report link only when the user asks for one.
 - **Plain-English + structured output:** Every tool returns both a concise plain-English summary and structured technical findings with copy-paste remediation steps.
 - **Global probes:** Multi-region tools (`health_check`, `domain_report`, `dns_propagation`, `dns_auth_vs_cache`, `dns_speed`, `http`, `web_speed`, `is_it_down`, `geoblock`, `pqc_readiness`, `ping`, `tcp_ping`, `traceroute`, `tcp_traceroute`, `mtr`, `port_check`, `mtu`) run across worldwide probes selected by canonical `<iso2>-<city>` IDs (for example `au-sydney`, `gb-london`, `de-frankfurt`, `us-virginia`), country codes (`AU`, `GB`, `US`), continents (`@EU`, `@NA`, `@OC`, `@AS`, `@APAC`), or `all` (up to 256 selectors). `geoblock`, `http`, `web_speed`, `ping`, `tcp_ping`, and `port_check` also support `ipVersion` (`auto`, `ipv4`, `ipv6`) for IPv4/IPv6-specific testing. Call `list_probes` (0 units) to discover active locations and capabilities.
 
@@ -180,7 +180,7 @@ agy mcp add --header "Authorization: Bearer YOUR_MN_LIVE_KEY" middle-network htt
 }
 ```
 
-## Available Tools (85)
+## Available Tools (86)
 
 ### All-In-One Domain Audits
 
@@ -220,6 +220,7 @@ agy mcp add --header "Authorization: Bearer YOUR_MN_LIVE_KEY" middle-network htt
 | `dane` | Validate DANE `TLSA` records and compare against live mail server TLS certificates | 2 units |
 | `smtp` | Connect to a domain's MX servers to test SMTP banner, `EHLO` capabilities, `STARTTLS` negotiation, and TLS certificate | 2 units |
 | `blacklist` | Check an IP or domain against major spam blacklists and blocklists (`DNSBL`, `RBL`, Spamhaus, Barracuda, SURBL) | 4 units |
+| `disposable_email` | Screen an email address (local part stripped) or domain against 112k+ daily-refreshed disposable email feeds, live burner MX rules, and trusted privacy-relay allowlists | 2 units |
 | `email_headers` | Parse raw email headers (`Received` hops, `Authentication-Results`, SPF, DKIM, DMARC, ARC) | 1 unit |
 | `bulk_sender` | Audit compliance with Gmail, Yahoo, and Microsoft Outlook bulk sender rules | 4 units |
 | `email_score` | Overall 0 to 100 email authentication and deliverability score across SPF, DKIM, DMARC, MX, BIMI, MTA-STS, TLS-RPT, and blacklists | 4 units |
