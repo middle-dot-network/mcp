@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.middle-dot-network/mcp",
   "title": "middle.network: DNS, Email Auth, SSL/TLS & Post-Quantum (PQC), WHOIS/RDAP, BGP/ASN & Network Tools",
-  "description": "85 DNS/DNSSEC, email auth, SSL/TLS, Post-Quantum PQC/CBOM, ping/MTR, WHOIS/RDAP, BGP/ASN & decoders.",
-  "version": "1.5.1",
+  "description": "86 DNS/DNSSEC, email auth & burner detection, SSL/TLS, PQC/CBOM, ping/MTR, WHOIS/RDAP, BGP/ASN & decoders.",
+  "version": "1.6.0",
   "websiteUrl": "https://middle.network/developers/mcp/",
   "repository": {
     "url": "https://github.com/middle-dot-network/mcp",
